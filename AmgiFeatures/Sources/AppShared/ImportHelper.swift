@@ -11,30 +11,22 @@ import AnkiServices
 import Dependencies
 public import Foundation
 
-enum ImportError: Error, LocalizedError {
-    case accessDenied
-    case importFailed(String)
-
-    var errorDescription: String? {
-        switch self {
-        case .accessDenied: return "Cannot access the selected file"
-        case .importFailed(let msg): return msg
-        }
-    }
-}
-
 public enum ImportHelper {
     public static func importPackage(from url: URL) async throws -> String {
-        guard url.startAccessingSecurityScopedResource() else {
-            throw ImportError.accessDenied
-        }
-        defer { url.stopAccessingSecurityScopedResource() }
+        let fileManager = FileManager.default
+        let tempDir = fileManager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try fileManager.createDirectory(at: tempDir, withIntermediateDirectories: false)
+        defer { try? fileManager.removeItem(at: tempDir) }
 
-        let tempDir = FileManager.default.temporaryDirectory
         let tempFile = tempDir.appendingPathComponent(url.lastPathComponent)
-        try? FileManager.default.removeItem(at: tempFile)
-        try FileManager.default.copyItem(at: url, to: tempFile)
-        defer { try? FileManager.default.removeItem(at: tempFile) }
+        do {
+            // The picker can return a readable copy inside the app sandbox.
+            let hasScopedAccess = url.startAccessingSecurityScopedResource()
+            defer {
+                if hasScopedAccess { url.stopAccessingSecurityScopedResource() }
+            }
+            try fileManager.copyItem(at: url, to: tempFile)
+        }
 
         @Dependency(\.importExportService) var importExportService
         let path = tempFile.path
