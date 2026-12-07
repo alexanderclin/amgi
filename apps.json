@@ -1,0 +1,29 @@
+{
+  "name": "Amgi Picker Preview",
+  "identifier": "io.github.alexanderclin.amgi-picker",
+  "sourceURL": "https://raw.githubusercontent.com/alexanderclin/amgi/picker-fix/apps.json",
+  "apps": [
+    {
+      "name": "Amgi Picker Preview",
+      "bundleIdentifier": "com.amgiapp.AmgiApp",
+      "developerName": "Amgi contributors",
+      "localizedDescription": "An unofficial Amgi preview for testing Anki deck import through the UIKit document picker.",
+      "iconURL": "https://raw.githubusercontent.com/alexanderclin/amgi/v0.3.1-beta.1/AmgiApp/Resources/Assets.xcassets/Handwritten.appiconset/AppIcon-1024.png",
+      "versions": [
+        {
+          "version": "0.3.1",
+          "date": "2026-12-07T15:02:51Z",
+          "localizedDescription": "Uses the UIKit document picker for Anki deck imports.",
+          "downloadURL": "https://github.com/alexanderclin/amgi/releases/download/v0.3.1-beta.1/AmgiApp-unsigned.ipa",
+          "size": 39893727,
+          "minOSVersion": "18.0"
+        }
+      ],
+      "version": "0.3.1",
+      "versionDate": "2026-12-07T15:02:51Z",
+      "versionDescription": "Uses the UIKit document picker for Anki deck imports.",
+      "downloadURL": "https://github.com/alexanderclin/amgi/releases/download/v0.3.1-beta.1/AmgiApp-unsigned.ipa",
+      "size": 39893727
+    }
+  ]
+}
